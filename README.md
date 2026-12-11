@@ -1,16 +1,24 @@
+![Clipurr · macOS clipboard history](art/cover.svg)
+
 # Clipurr
 
-A native macOS clipboard-history utility built with SwiftUI and AppKit.
+A menu-bar clipboard history for macOS 26. Copy a screenshot of a whiteboard, copy something else, then find the screenshot by typing a word from the board. Apple Vision recognizes the text on your Mac.
 
-The implementation, tests and verified fixes are available on **[main](https://github.com/bogoartur/Clipurr)**.
+**[Try the browser demo](https://www.arturbogo.dev/en-us/projects/clipurr/#lab-title)** · [See the native screens](https://www.arturbogo.dev/en-us/projects/clipurr/) · [Em português](https://www.arturbogo.dev/projects/clipurr/)
 
-## Implemented workflow
+## Find the workshop notes
 
-Clipboard capture → deduplication and local JSON storage → search (including Apple Vision OCR) → re-copy.
+![Native Clipurr sample history and the result of searching for React](art/native.png)
 
-- Text, images and Finder file references; optional RTF/HTML text representations.
-- Pinning, configurable history cap and optional age expiry. Pins survive automatic eviction, but explicit deletion still removes them.
-- Rich/plain re-copy, global shortcut, Cmd+1 through Cmd+9 quick re-copy and optional auto-paste.
+Search for `React` in the demo. The image turns up because the word is in the workshop notes. The browser example uses sample OCR text. The screenshots above show the native app with sample content.
+
+## Where a copy goes
+
+![Pasteboard to extraction and history, with image recognition running separately and feeding the same search](art/flow.svg)
+
+The monitor reads text, images and Finder references. The store removes duplicates and saves a local JSON history. An image appears immediately. When recognition finishes, its text is attached by item ID. If OCR fails, the image remains available.
+
+Pin an item to keep it through automatic age and count limits. Explicit deletion still removes it. Re-copy rich or plain text from the list, or use Cmd+1 through Cmd+9 for recent entries. The monitor recognizes the app’s own writes.
 
 ## Build from source
 
@@ -47,6 +55,6 @@ History is written to `~/Library/Application Support/Clipurr/history.json`; OCR 
 
 ## Em português
 
-Utilitário nativo de histórico da área de transferência para macOS 26. Captura textos, imagens e referências de arquivos, com busca, OCR local, deduplicação e itens fixados. O código e os testes estão na branch `main`. Projeto em desenvolvimento: build e testes passaram com Xcode completo, e a busca por OCR foi verificada no app nativo. Ainda não há versão assinada publicada.
+O Clipurr mantém no Mac um histórico de textos, imagens e referências de arquivos. Busque por `React` na demonstração para encontrar uma captura pelo texto dentro dela. No app nativo, o Apple Vision faz o reconhecimento localmente. O histórico fica em um arquivo JSON sem criptografia. O modo de demonstração usa exemplos e permite copiar itens manualmente.
 
-[Portfolio](https://www.arturbogo.dev/) · [Artur Bogo](https://www.linkedin.com/in/arturbogo/)
+[Artur Bogo](https://www.arturbogo.dev/) · [Estudo de caso](https://www.arturbogo.dev/projects/clipurr/)
